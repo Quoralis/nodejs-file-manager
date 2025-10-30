@@ -1,3 +1,3 @@
-import { startCli } from './src/cli/index.js';
+import { startCli } from './src/cli/startCli.js';
 
 await startCli()

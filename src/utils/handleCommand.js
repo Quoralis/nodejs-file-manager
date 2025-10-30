@@ -1,3 +1,5 @@
+import { up } from '../modules/nv/up.js';
+
 export function handleCommand(rl, command, username) {
   const line = command.trim();
   if (!line) {
@@ -7,7 +9,7 @@ export function handleCommand(rl, command, username) {
 
   switch (line) {
     case 'up': {
-      // TODO: go upper from current directory (not above root)
+      up()
       break;
     }
 
