@@ -1,20 +1,22 @@
 import { up } from '../modules/nv/up.js';
+import { cd } from '../modules/nv/cd.js';
+import { parseCommand } from './parseCommand.js';
 
-export function handleCommand(rl, command, username) {
-  const line = command.trim();
-  if (!line) {
+export async function handleCommand(rl, command, username) {
+  const objCom = parseCommand(command);
+  if (!objCom.command) {
     console.log('Invalid input');
     return;
   }
 
-  switch (line) {
+  switch (objCom.command) {
     case 'up': {
-      up()
+      up();
       break;
     }
 
     case 'cd': {
-      // TODO: change working directory to args[0] (relative or absolute)
+      await cd(objCom.args);
       break;
     }
 

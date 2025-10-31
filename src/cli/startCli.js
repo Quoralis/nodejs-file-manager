@@ -28,8 +28,7 @@ export async function startCli() {
   const rl = createInterface({ input, output, completer });
 
   for await (const line of rl) {
-    handleCommand(rl, line, upperFirst(username));
-
+    await handleCommand(rl, line, upperFirst(username));
     console.log(`You are currently in ${process.cwd()}`);
   }
 }
