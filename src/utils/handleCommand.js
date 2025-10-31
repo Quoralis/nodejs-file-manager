@@ -1,6 +1,7 @@
 import { up } from '../modules/nv/up.js';
 import { cd } from '../modules/nv/cd.js';
 import { parseCommand } from './parseCommand.js';
+import { ls } from '../modules/nv/ls.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -21,7 +22,7 @@ export async function handleCommand(rl, command, username) {
     }
 
     case 'ls': {
-      // TODO: print list of folders/files in current dir:
+      await ls();
       break;
     }
     case 'cat': {
