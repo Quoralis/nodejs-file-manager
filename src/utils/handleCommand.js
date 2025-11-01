@@ -3,6 +3,9 @@ import { cd } from '../modules/nv/cd.js';
 import { parseCommand } from './parseCommand.js';
 import { ls } from '../modules/nv/ls.js';
 import { cat } from '../modules/file/cat/cat.js';
+import { add } from '../modules/file/add.js';
+import { mkdir } from 'node:fs/promises';
+import { rn } from '../modules/file/rn.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -18,7 +21,7 @@ export async function handleCommand(rl, command, username) {
     }
 
     case 'cd': {
-      await cd(objCom.args);
+      await cd(objCom.args[0]);
       break;
     }
 
@@ -27,23 +30,22 @@ export async function handleCommand(rl, command, username) {
       break;
     }
     case 'cat': {
-      await cat(objCom.args);
+      await cat(objCom.args[0]);
       break;
     }
 
     case 'add': {
-      // TODO: create empty file in CWD
+      await add(objCom.args[0]);
       break;
     }
 
     case 'mkdir': {
-      // TODO: create directory in CWD
+      await mkdir(objCom.args[0]);
       break;
     }
 
     case 'rn': {
-      // Syntax: rn path_to_file new_filename
-      // TODO: rename file (keep content)
+      await rn(objCom.args[0],objCom.args[1]);
       break;
     }
 

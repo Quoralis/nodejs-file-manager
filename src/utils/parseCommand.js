@@ -1,6 +1,6 @@
 export function parseCommand(input) {
-  const parts = String(input ?? '').trim().split(/\s+/);
-  const command = parts.shift() ?? '';
-  const args = parts.join(' ');
+  const str = String(input ?? '').trim();
+  if (!str) return { command: '', args: [] };
+  const [command = '', ...args] = str.split(/\s+/);
   return { command, args };
 }
