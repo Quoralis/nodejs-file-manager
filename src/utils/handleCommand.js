@@ -6,6 +6,7 @@ import { cat } from '../modules/file/cat/cat.js';
 import { add } from '../modules/file/add.js';
 import { mkdir } from 'node:fs/promises';
 import { rn } from '../modules/file/rn.js';
+import { cp } from '../modules/file/cp.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -50,8 +51,7 @@ export async function handleCommand(rl, command, username) {
     }
 
     case 'cp': {
-      // Syntax: cp path_to_file path_to_new_directory
-      // TODO: copy via Readable/Writable streams
+      await cp(objCom.args[0],objCom.args[1]);
       break;
     }
 
