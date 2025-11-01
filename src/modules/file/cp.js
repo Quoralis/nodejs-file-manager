@@ -14,9 +14,6 @@ export async function cp(srcPath, destDir) {
 
     const pathCopy = path.join(absoluteDestDir, filename);
 
-
-    console.log(absoluteSrc, absoluteDestDir);
-
     const st = await stat(absoluteSrc);
     if (!st.isFile()) throw new Error();
 

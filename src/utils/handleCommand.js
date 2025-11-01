@@ -7,6 +7,7 @@ import { add } from '../modules/file/add.js';
 import { mkdir } from 'node:fs/promises';
 import { rn } from '../modules/file/rn.js';
 import { cp } from '../modules/file/cp.js';
+import { mv } from '../modules/file/mv.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -56,8 +57,7 @@ export async function handleCommand(rl, command, username) {
     }
 
     case 'mv': {
-      // Syntax: mv path_to_file path_to_new_directory
-      // TODO: copy via streams then delete source
+      await mv(objCom.args[0],objCom.args[1]);
       break;
     }
 
