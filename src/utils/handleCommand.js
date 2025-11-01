@@ -8,6 +8,7 @@ import { mkdir } from 'node:fs/promises';
 import { rn } from '../modules/file/rn.js';
 import { cp } from '../modules/file/cp.js';
 import { mv } from '../modules/file/mv.js';
+import { rm } from '../modules/file/rm.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -62,7 +63,8 @@ export async function handleCommand(rl, command, username) {
     }
 
     case 'rm': {
-      // TODO: delete file
+      await rm(objCom.args[0]);
+
       break;
     }
     case 'hash': {
