@@ -9,6 +9,7 @@ import { rn } from '../modules/file/rn.js';
 import { cp } from '../modules/file/cp.js';
 import { mv } from '../modules/file/mv.js';
 import { rm } from '../modules/file/rm.js';
+import { handleOs } from '../modules/os/os.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -61,10 +62,12 @@ export async function handleCommand(rl, command, username) {
       await mv(objCom.args[0],objCom.args[1]);
       break;
     }
-
     case 'rm': {
       await rm(objCom.args[0]);
-
+      break;
+    }
+    case 'os': {
+      await handleOs(objCom.args[0]);
       break;
     }
     case 'hash': {
