@@ -11,6 +11,8 @@ import { mv } from '../modules/file/mv.js';
 import { rm } from '../modules/file/rm.js';
 import { handleOs } from '../modules/os/os.js';
 import { hash } from '../modules/hash/hash.js';
+import { compress } from '../modules/broti/compress.js';
+import { decompress } from '../modules/broti/decompress.js';
 
 export async function handleCommand(rl, command, username) {
   const objCom = parseCommand(command);
@@ -50,17 +52,17 @@ export async function handleCommand(rl, command, username) {
     }
 
     case 'rn': {
-      await rn(objCom.args[0],objCom.args[1]);
+      await rn(objCom.args[0], objCom.args[1]);
       break;
     }
 
     case 'cp': {
-      await cp(objCom.args[0],objCom.args[1]);
+      await cp(objCom.args[0], objCom.args[1]);
       break;
     }
 
     case 'mv': {
-      await mv(objCom.args[0],objCom.args[1]);
+      await mv(objCom.args[0], objCom.args[1]);
       break;
     }
     case 'rm': {
@@ -76,10 +78,12 @@ export async function handleCommand(rl, command, username) {
       break;
     }
     case 'compress': {
+      await compress(objCom.args[0], objCom.args[1]);
       break;
     }
 
     case 'decompress': {
+      await decompress(objCom.args[0], objCom.args[1]);
       break;
     }
 
